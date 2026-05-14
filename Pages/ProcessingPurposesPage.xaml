@@ -1,0 +1,78 @@
+﻿<Page x:Class="Consent_Manager.Pages.ProcessingPurposesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Цели обработки ПДн">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и кнопка добавления -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0" Text="🎯 Цели обработки персональных данных" 
+                       Style="{StaticResource PageTitle}" Margin="0,0,0,0"/>
+            <Button Grid.Column="1" Style="{StaticResource ActionButton}" 
+                    x:Name="btnAdd" Click="btnAdd_Click" Content="➕ Добавить цель"/>
+        </Grid>
+
+        <!-- Таблица целей -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="dgPurposes" Style="{StaticResource DataGridStyle}" 
+                      SelectionChanged="dgPurposes_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Код" Binding="{Binding Code}" Width="120"/>
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="250"/>
+                    <DataGridTextColumn Header="Правовое основание" Binding="{Binding LegalBasis}" Width="200"/>
+                    <DataGridTextColumn Header="Срок хранения (дней)" Binding="{Binding DefaultRetentionDays}" Width="140"/>
+                    <DataGridTemplateColumn Header="Активна" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsActive}" IsEnabled="False" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTemplateColumn Header="Действия" Width="120">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                    <Button Content="✏️" ToolTip="Редактировать"
+                                            Style="{StaticResource TableButton}" Tag="{Binding}"
+                                            Click="btnEdit_Click"/>
+                                    <Button Content="🗑️" ToolTip="Удалить"
+                                            Style="{StaticResource DangerButton}" Width="30" Height="30" Margin="5,0,0,0"
+                                            Tag="{Binding}" Click="btnDelete_Click"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,129 @@
+﻿<Page x:Class="Consent_Manager.Pages.DataSubjectsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="900"
+      Title="Субъекты персональных данных">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="NoDataBorder" TargetType="Border" BasedOn="{StaticResource CardBorder}">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Margin="20">
+            <Grid Margin="0,0,0,20">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Управление субъектами персональных данных" Style="{StaticResource PageTitle}"/>
+                <Button Grid.Column="1" x:Name="btnAddSubject" Style="{StaticResource ActionButton}" Click="btnAddSubject_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="➕ " FontSize="14"/>
+                        <TextBlock Text="Добавить субъект"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="🔍 Поиск и фильтры" FontSize="14" FontWeight="SemiBold" Foreground="#1A3A6B" Margin="0,0,0,15"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox Grid.Column="0" x:Name="txtSearch" Style="{StaticResource SearchTextBox}" 
+                                 TextChanged="txtSearch_TextChanged" ToolTip="Поиск по ФИО, телефону или email"/>
+                        <Button Grid.Column="1" Style="{StaticResource ActionButton}" Margin="10,0,0,0" Click="btnClearSearch_Click">
+                            <TextBlock Text="✖ Очистить"/>
+                        </Button>
+                    </Grid>
+                    <TextBlock Text="Совет: введите фамилию, имя, телефон или email для поиска" 
+                               Style="{StaticResource StatusText}" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}" Padding="0">
+                <DataGrid x:Name="dgSubjects" Style="{StaticResource DataGridStyle}" 
+                          SelectionChanged="dgSubjects_SelectionChanged">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="120"/>
+                        <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="120"/>
+                        <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="120"/>
+                        <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="110"/>
+                        <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="150"/>
+                        <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate}" Width="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="HorizontalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                        <DataGridTemplateColumn Header="Действия" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button Content="📋" ToolTip="Просмотр карточки" Style="{StaticResource TableButton}"
+                                                Background="#29ABE2" Foreground="White" Click="btnViewSubject_Click" Tag="{Binding}"/>
+                                        <Button Content="✏️" ToolTip="Редактировать" Style="{StaticResource TableButton}"
+                                                Background="#F39C12" Foreground="White" Click="btnEditSubject_Click" Tag="{Binding}"/>
+                                        <Button Content="🗑️" ToolTip="Удалить" Style="{StaticResource DangerButton}"
+                                                Width="30" Height="30" Margin="2,0" Click="btnDeleteSubject_Click" Tag="{Binding}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+
+            <Border x:Name="NoDataBorder" Style="{StaticResource NoDataBorder}">
+                <TextBlock Text="Нет данных. Добавьте первого субъекта." FontSize="14" Foreground="#999" HorizontalAlignment="Center"/>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="📊 " FontSize="16" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" x:Name="lblStats" Text="Всего: 0 субъектов" 
+                               Style="{StaticResource StatusText}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="2" Style="{StaticResource SuccessButton}" Click="btnRefresh_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔄 " FontSize="14"/>
+                            <TextBlock Text="Обновить"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

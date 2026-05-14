@@ -1,0 +1,55 @@
+﻿<Window x:Class="Consent_Manager.Pages.ProcessingPurposeEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:sys="clr-namespace:System;assembly=mscorlib"
+        Title="Редактор цели обработки"
+        Width="550" Height="550" WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="🎯 Параметры цели" Style="{StaticResource PageTitle}" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="1" Style="{StaticResource FieldLabel}" Text="Код (уникальный идентификатор):"/>
+        <TextBox x:Name="txtCode" Grid.Row="2" Style="{StaticResource EditTextBox}" MaxLength="50"/>
+
+        <TextBlock Grid.Row="3" Style="{StaticResource FieldLabel}" Text="Наименование цели:"/>
+        <TextBox x:Name="txtName" Grid.Row="4" Style="{StaticResource EditTextBox}" MaxLength="200"/>
+
+        <TextBlock Grid.Row="5" Style="{StaticResource FieldLabel}" Text="Правовое основание (статья ФЗ-152, договор и т.п.):"/>
+        <TextBox x:Name="txtLegalBasis" Grid.Row="6" Style="{StaticResource EditTextBox}" 
+                 TextWrapping="Wrap" Height="60" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+        <StackPanel Grid.Row="7" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="btnSave" Style="{StaticResource ActionButton}" Content="💾 Сохранить" Click="btnSave_Click"/>
+            <Button x:Name="btnCancel" Style="{StaticResource ActionButton}" Content="Отмена" Click="btnCancel_Click" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <TextBlock x:Name="lblError" Grid.Row="8" Foreground="Red" Style="{StaticResource StatusText}" 
+                   HorizontalAlignment="Center" Margin="0,10,0,0" Visibility="Collapsed"/>
+    </Grid>
+</Window>

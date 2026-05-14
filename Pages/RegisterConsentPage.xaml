@@ -1,0 +1,67 @@
+﻿<Page x:Class="Consent_Manager.Pages.RegisterConsentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="700" d:DesignWidth="900"
+      Title="Регистрация согласия">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Локальные стили, отсутствующие в общих словарях -->
+            <Style x:Key="StepHeader" TargetType="TextBlock" BasedOn="{StaticResource SectionTitle}">
+                <Setter Property="Margin" Value="0,0,0,20"/>
+            </Style>
+            <Style x:Key="InfoText" TargetType="TextBlock" BasedOn="{StaticResource StatusText}">
+                <Setter Property="Margin" Value="0,5,0,0"/>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок и индикатор шага -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock Text="📝 Регистрация нового согласия" Style="{StaticResource PageTitle}"/>
+            <TextBlock x:Name="lblStep" Text="Шаг 1 из 6: Выбор субъекта" Style="{StaticResource Subtitle}" Margin="0,5,0,0"/>
+            <ProgressBar x:Name="progressStep" Height="6" Value="16.6" Foreground="#29ABE2" Background="#E0E0E0" Margin="0,10,0,0"/>
+        </StackPanel>
+
+        <!-- Контент шага -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="20">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="spStepContent"/>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Кнопки навигации -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="btnPrev" Style="{StaticResource NavButton}" Content="◀ Назад" Click="btnPrev_Click" Visibility="Collapsed"/>
+            <Button x:Name="btnNext" Style="{StaticResource ActionButton}" Content="Далее ▶" Click="btnNext_Click"/>
+            <Button x:Name="btnSave" Style="{StaticResource ActionButton}" Content="✅ Зарегистрировать" Click="btnSave_Click" Visibility="Collapsed"/>
+            <Button x:Name="btnCancel" Style="{StaticResource NavButton}" Content="Отмена" Click="btnCancel_Click" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <!-- Сообщение об ошибке -->
+        <TextBlock x:Name="lblError" Grid.Row="3" Foreground="#E74C3C" Style="{StaticResource StatusText}" 
+                   HorizontalAlignment="Center" Margin="0,10,0,0" Visibility="Collapsed"/>
+    </Grid>
+</Page>

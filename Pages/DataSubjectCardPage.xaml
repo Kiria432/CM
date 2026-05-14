@@ -1,0 +1,156 @@
+﻿<Page x:Class="Consent_Manager.Pages.DataSubjectCardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="650" d:DesignWidth="800"
+      Title="Карточка субъекта">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="CancelButton" TargetType="Button" BasedOn="{StaticResource ActionButton}">
+                <Setter Property="Background" Value="#95A5A6"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#7F8C8D"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="20">
+            <TextBlock x:Name="lblTitle" Text="Новый субъект" Style="{StaticResource PageTitle}" Margin="0,0,0,20"/>
+
+            <TabControl>
+                <TabItem Header="📋 Основная информация">
+                    <StackPanel Margin="0,15,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Фамилия *"/>
+                            <TextBox x:Name="txtLastName" Grid.Row="1" Grid.Column="0" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldLabel}" Text="Имя *"/>
+                            <TextBox x:Name="txtFirstName" Grid.Row="1" Grid.Column="1" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Отчество"/>
+                            <TextBox x:Name="txtMiddleName" Grid.Row="3" Grid.Column="0" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldLabel}" Text="Дата рождения"/>
+                            <DatePicker x:Name="dpBirthDate" Grid.Row="3" Grid.Column="1" Style="{StaticResource DatePickerStyle}" Width="350"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Телефон"/>
+                            <TextBox x:Name="txtPhone" Grid.Row="5" Grid.Column="0" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="4" Grid.Column="1" Style="{StaticResource FieldLabel}" Text="Email"/>
+                            <TextBox x:Name="txtEmail" Grid.Row="5" Grid.Column="1" Style="{StaticResource EditTextBox}" Width="350"/>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="🔐 Паспортные данные" Margin="0,20,0,10"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Серия"/>
+                            <TextBox x:Name="txtPassportSeries" Grid.Row="1" Grid.Column="0" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="1" Style="{StaticResource FieldLabel}" Text="Номер"/>
+                            <TextBox x:Name="txtPassportNumber" Grid.Row="1" Grid.Column="1" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Кем выдан"/>
+                            <TextBox x:Name="txtPassportIssuedBy" Grid.Row="3" Grid.Column="0" Style="{StaticResource EditTextBox}" Width="350"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource FieldLabel}" Text="Дата выдачи"/>
+                            <DatePicker x:Name="dpPassportIssueDate" Grid.Row="3" Grid.Column="1" Style="{StaticResource DatePickerStyle}" Width="350"/>
+                        </Grid>
+
+                        <TextBlock Style="{StaticResource SectionTitle}" Text="📍 Адрес регистрации" Margin="0,20,0,10"/>
+                        <TextBox x:Name="txtRegistrationAddress" Style="{StaticResource EditTextBox}" 
+                                 TextWrapping="Wrap" Height="80" AcceptsReturn="True"/>
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="✅ Активные согласия">
+                    <StackPanel Margin="0,15,0,0">
+                        <TextBlock x:Name="lblNoActive" Text="Нет активных согласий" Style="{StaticResource StatusText}" Margin="10"/>
+                        <ItemsControl x:Name="icActiveConsents">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="#F0F8FF" BorderBrush="#DDD" BorderThickness="1" CornerRadius="8" Margin="0,5" Padding="10">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding PurposeName}" FontWeight="Bold" FontSize="14"/>
+                                                <TextBlock Text="{Binding AcquisitionMethod}" FontSize="12" Foreground="#666"/>
+                                                <TextBlock Text="Действует до: {Binding ExpirationDate}" FontSize="12" Foreground="#666"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </TabItem>
+
+                <TabItem Header="📜 История согласий">
+                    <DataGrid x:Name="dgConsentHistory" AutoGenerateColumns="False" IsReadOnly="True" Margin="0,15,0,0" MaxHeight="400">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding ConsentDate}" Width="100"/>
+                            <DataGridTextColumn Header="Цель" Binding="{Binding PurposeName}" Width="150"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="100"/>
+                            <DataGridTextColumn Header="Срок действия" Binding="{Binding ExpirationDate}" Width="100"/>
+                            <DataGridTextColumn Header="Дата отзыва" Binding="{Binding RevocationDate}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </TabItem>
+            </TabControl>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,30,0,20">
+                <Button x:Name="btnSave" Style="{StaticResource ActionButton}" Content="💾 Сохранить" Click="btnSave_Click"/>
+                <Button x:Name="btnCancel" Style="{StaticResource CancelButton}" Content="❌ Отмена" Click="btnCancel_Click"/>
+                <Button x:Name="btnRegisterConsent" Style="{StaticResource ActionButton}" Content="📝 Зарегистрировать согласие" 
+                        Click="btnRegisterConsent_Click" Visibility="Collapsed"/>
+            </StackPanel>
+
+            <TextBlock x:Name="lblError" Foreground="Red" Style="{StaticResource StatusText}" 
+                       HorizontalAlignment="Center" Visibility="Collapsed"/>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

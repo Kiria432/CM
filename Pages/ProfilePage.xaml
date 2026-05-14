@@ -1,0 +1,92 @@
+﻿<Page x:Class="Consent_Manager.Pages.ProfilePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Профиль пользователя">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="30">
+            <TextBlock Text="👤 Профиль пользователя" Style="{StaticResource PageTitle}" Margin="0,0,0,20"/>
+
+            <!-- Блок информации о пользователе -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="📋 Данные учётной записи"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Логин:"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="lblLogin" Style="{StaticResource FieldValue}"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="ФИО:"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="lblFullName" Style="{StaticResource FieldValue}"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Email:"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="lblEmail" Style="{StaticResource FieldValue}"/>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Style="{StaticResource FieldLabel}" Text="Роль:"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="lblRole" Style="{StaticResource FieldValue}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Блок смены пароля -->
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Style="{StaticResource SectionTitle}" Text="🔐 Смена пароля"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Текущий пароль:*"/>
+                    <PasswordBox x:Name="psbCurrentPassword" Style="{StaticResource PasswordBoxStyle}"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Новый пароль:*"/>
+                    <PasswordBox x:Name="psbNewPassword" Style="{StaticResource PasswordBoxStyle}"/>
+
+                    <TextBlock Style="{StaticResource FieldLabel}" Text="Подтверждение нового пароля:*"/>
+                    <PasswordBox x:Name="psbConfirmPassword" Style="{StaticResource PasswordBoxStyle}"/>
+
+                    <TextBlock x:Name="lblPasswordHint" Text="Пароль должен содержать не менее 6 символов" 
+                               Style="{StaticResource StatusText}" Margin="0,-10,0,15"/>
+
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                        <Button x:Name="btnChangePassword" Style="{StaticResource ActionButton}" 
+                                Content="Сменить пароль" Click="btnChangePassword_Click"/>
+                        <Button x:Name="btnRefresh" Style="{StaticResource ActionButton}" 
+                                Content="Обновить данные" Click="btnRefresh_Click" Margin="10,0,0,0"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="lblError" Foreground="#E74C3C" Style="{StaticResource StatusText}" 
+                               HorizontalAlignment="Center" Margin="0,15,0,0" Visibility="Collapsed"/>
+                    <TextBlock x:Name="lblSuccess" Foreground="#27AE60" Style="{StaticResource StatusText}" 
+                               HorizontalAlignment="Center" Margin="0,15,0,0" Visibility="Collapsed"/>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

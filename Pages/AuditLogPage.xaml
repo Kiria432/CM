@@ -1,0 +1,117 @@
+﻿<Page x:Class="Consent_Manager.Pages.AuditLogPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      mc:Ignorable="d" 
+      d:DesignHeight="650" d:DesignWidth="1000"
+      Title="Журнал событий">
+
+    <Page.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Resources/Styles/BaseStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/ButtonStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/FormStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/DataGridStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/CardStyles.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/Typography.xaml"/>
+                <ResourceDictionary Source="/Resources/Styles/TabControlStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="📋 Журнал событий (Audit Trail)" Style="{StaticResource PageTitle}" Margin="0,0,0,15"/>
+
+        <!-- Панель фильтров -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorder}" Padding="15" Margin="0,0,0,15">
+            <StackPanel>
+                <TextBlock Text="🔍 Фильтры" FontSize="14" FontWeight="SemiBold" Foreground="#1A3A6B" Margin="0,0,0,10"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Grid.Row="0" Grid.Column="0" Margin="0,0,10,10">
+                        <TextBlock Text="Субъект" Style="{StaticResource FieldLabel}" Margin="0,0,0,3"/>
+                        <TextBox x:Name="txtSubjectSearch" Style="{StaticResource SearchTextBox}" TextChanged="FilterChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,10,10">
+                        <TextBlock Text="Тип события" Style="{StaticResource FieldLabel}" Margin="0,0,0,3"/>
+                        <ComboBox x:Name="cmbEventType" Style="{StaticResource ComboBoxStyle}" SelectionChanged="FilterChanged">
+                            <ComboBoxItem Content="Все" Tag=""/>
+                            <ComboBoxItem Content="Создание" Tag="CREATE"/>
+                            <ComboBoxItem Content="Изменение" Tag="UPDATE"/>
+                            <ComboBoxItem Content="Отзыв" Tag="REVOKE"/>
+                            <ComboBoxItem Content="Истечение" Tag="EXPIRE"/>
+                            <ComboBoxItem Content="Уничтожение" Tag="DESTROY"/>
+                        </ComboBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2" Margin="0,0,10,10">
+                        <TextBlock Text="Пользователь" Style="{StaticResource FieldLabel}" Margin="0,0,0,3"/>
+                        <TextBox x:Name="txtUserSearch" Style="{StaticResource SearchTextBox}" TextChanged="FilterChanged"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="3" Margin="0,0,10,10">
+                        <TextBlock Text="Дата с" Style="{StaticResource FieldLabel}" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="dpDateFrom" Style="{StaticResource DatePickerStyle}" SelectedDateChanged="FilterChanged"/>
+                    </StackPanel>
+
+                    <Button Grid.Row="0" Grid.Column="4" Style="{StaticResource SecondaryButton}" Content="📥 Экспорт"
+                            Click="btnExport_Click" VerticalAlignment="Top" Margin="0,36,0,0" HorizontalAlignment="Left" Width="119"/>
+
+                    <StackPanel Grid.Row="1" Grid.Column="3" Margin="0,0,10,0">
+                        <TextBlock Text="Дата по" Style="{StaticResource FieldLabel}" Margin="0,0,0,3"/>
+                        <DatePicker x:Name="dpDateTo" Style="{StaticResource DatePickerStyle}" SelectedDateChanged="FilterChanged"/>
+                    </StackPanel>
+
+                    <Button Grid.Row="1" Grid.Column="4" Style="{StaticResource SecondaryButton}" Content="🔄 Сбросить"
+                            Click="btnResetFilter_Click" VerticalAlignment="Bottom"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица журнала -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}" Padding="0">
+            <DataGrid x:Name="dgAuditLog" AutoGenerateColumns="False" IsReadOnly="True"
+                      HeadersVisibility="Column" RowHeight="40" BorderThickness="0"
+                      GridLinesVisibility="Horizontal" SelectionMode="Single"
+                      MouseDoubleClick="dgAuditLog_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                    <DataGridTextColumn Header="Дата и время" Binding="{Binding EventTimestampStr}" Width="150"/>
+                    <DataGridTextColumn Header="Тип события" Binding="{Binding EventTypeDisplay}" Width="130"/>
+                    <DataGridTextColumn Header="Субъект" Binding="{Binding SubjectFullName}" Width="200"/>
+                    <DataGridTextColumn Header="Согласие ID" Binding="{Binding ConsentId}" Width="90"/>
+                    <DataGridTextColumn Header="Пользователь" Binding="{Binding UserName}" Width="150"/>
+                    <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <Border Grid.Row="3" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="lblStatus" Text="Загружено 0 записей" Style="{StaticResource StatusText}"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Page>
